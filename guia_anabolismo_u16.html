@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Estudio · Unidad 16: Anabolismo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --surface2: #f0ede6;
+    --text: #1a1a1a;
+    --muted: #6b6560;
+    --accent-green: #2d6a4f;
+    --accent-green-light: #52b788;
+    --accent-green-pale: #d8f3dc;
+    --accent-yellow: #b5851f;
+    --accent-yellow-light: #f4a261;
+    --accent-yellow-pale: #fff3cd;
+    --accent-blue: #1d4e89;
+    --accent-blue-pale: #dbeafe;
+    --accent-red: #9b2226;
+    --accent-red-pale: #fee2e2;
+    --accent-purple: #5c2d91;
+    --accent-purple-pale: #ede9fe;
+    --border: #e0dcd4;
+    --shadow: 0 2px 16px rgba(0,0,0,0.07);
+    --radius: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #1a3d2e 0%, #2d6a4f 50%, #1b4332 100%);
+    color: white;
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2352b788' fill-opacity='0.08'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    font-size: 1rem;
+    opacity: 0.8;
+    max-width: 600px;
+  }
+  .hero-meta {
+    margin-top: 24px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .hero-meta span {
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* NAV */
+  .toc {
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .toc-inner {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 10px 0;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc a {
+    white-space: nowrap;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .toc a:hover {
+    background: var(--accent-green-pale);
+    color: var(--accent-green);
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* SECTIONS */
+  .section {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .green .section-num { background: var(--accent-green); color: white; }
+  .yellow .section-num { background: var(--accent-yellow); color: white; }
+  .blue .section-num { background: var(--accent-blue); color: white; }
+  .red .section-num { background: var(--accent-red); color: white; }
+  .purple .section-num { background: var(--accent-purple); color: white; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .section-body {
+    padding: 24px 28px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 28px 0 12px;
+    color: var(--accent-green);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 20px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  p { margin-bottom: 12px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* CALLOUTS */
+  .callout {
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .callout-body { flex: 1; }
+  .callout-body strong { display: block; margin-bottom: 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .callout-body p { margin: 0; font-size: 14px; }
+  .tip { background: var(--accent-green-pale); border-left: 3px solid var(--accent-green); }
+  .tip strong { color: var(--accent-green); }
+  .warn { background: var(--accent-yellow-pale); border-left: 3px solid var(--accent-yellow); }
+  .warn strong { color: var(--accent-yellow); }
+  .info { background: var(--accent-blue-pale); border-left: 3px solid var(--accent-blue); }
+  .info strong { color: var(--accent-blue); }
+  .danger { background: var(--accent-red-pale); border-left: 3px solid var(--accent-red); }
+  .danger strong { color: var(--accent-red); }
+  .exam { background: var(--accent-purple-pale); border-left: 3px solid var(--accent-purple); }
+  .exam strong { color: var(--accent-purple); }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #fafaf8; }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .tag-green { background: var(--accent-green-pale); color: var(--accent-green); }
+  .tag-yellow { background: var(--accent-yellow-pale); color: var(--accent-yellow); }
+  .tag-blue { background: var(--accent-blue-pale); color: var(--accent-blue); }
+  .tag-red { background: var(--accent-red-pale); color: var(--accent-red); }
+  .tag-purple { background: var(--accent-purple-pale); color: var(--accent-purple); }
+
+  /* FORMULA BOX */
+  .formula {
+    background: #1a1a1a;
+    color: #a8e6cf;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    overflow-x: auto;
+    line-height: 1.8;
+  }
+  .formula .comment { color: #6b8f71; }
+  .formula .label { color: #f4a261; font-weight: 600; }
+
+  /* FLOW DIAGRAM */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .flow-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    min-width: 100px;
+  }
+  .flow-box.green { background: var(--accent-green-pale); border-color: var(--accent-green); color: var(--accent-green); }
+  .flow-box.yellow { background: var(--accent-yellow-pale); border-color: var(--accent-yellow); color: var(--accent-yellow); }
+  .flow-box.blue { background: var(--accent-blue-pale); border-color: var(--accent-blue); color: var(--accent-blue); }
+  .flow-arrow { font-size: 18px; color: var(--muted); flex-shrink: 0; }
+
+  /* TWO COLUMN */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface2);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 16px;
+  }
+  .card h4 {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card ul { padding-left: 16px; font-size: 14px; }
+  .card ul li { margin-bottom: 5px; }
+
+  /* PHASE BOXES */
+  .phase {
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 12px 0;
+  }
+  .phase-title {
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .phase ul { padding-left: 16px; font-size: 14px; }
+  .phase ul li { margin-bottom: 5px; }
+  .phase-lum { background: #fff8e1; border: 1px solid #f4a261; }
+  .phase-lum .phase-title { color: #b5851f; }
+  .phase-osc { background: #e8f5e9; border: 1px solid #52b788; }
+  .phase-osc .phase-title { color: #2d6a4f; }
+
+  /* SELECTIVIDAD */
+  .sele-q {
+    background: var(--accent-purple-pale);
+    border: 1px solid #c4b5fd;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .sele-q .q-text {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--accent-purple);
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+  .sele-q .a-text {
+    font-size: 14px;
+    background: white;
+    border-radius: 8px;
+    padding: 12px;
+    border-left: 3px solid var(--accent-purple);
+  }
+
+  /* CYCLE DIAGRAM */
+  .cycle-diagram {
+    background: var(--surface2);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 20px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .cycle-steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .cycle-step {
+    background: white;
+    border: 2px solid var(--accent-green);
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent-green);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .cycle-arrow { font-size: 22px; color: var(--accent-green); }
+
+  /* PILL LIST */
+  .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .pill {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+  }
+
+  /* BACTERIA TABLE */
+  .bact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .bact-card {
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 13px;
+  }
+  .bact-card .bact-name { font-weight: 700; margin-bottom: 4px; }
+  .bact-card .bact-eq { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 6px; opacity: 0.8; }
+
+  /* BALANCE BOX */
+  .balance {
+    background: linear-gradient(135deg, #1a3d2e, #2d6a4f);
+    color: white;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .balance .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.7; margin-bottom: 8px; }
+  .balance .eq { font-family: 'JetBrains Mono', monospace; font-size: 14px; margin-bottom: 8px; }
+
+  /* SCROLL TO TOP */
+  .back-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--accent-green);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(45,106,79,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .back-top:hover { transform: translateY(-3px); }
+
+  /* SUBSECTION LABEL */
+  .sub-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 12px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .sub-label.green { background: var(--accent-green); }
+  .sub-label.yellow { background: var(--accent-yellow); }
+  .sub-label.blue { background: var(--accent-blue); }
+
+  ul.content-list { padding-left: 18px; margin-bottom: 12px; }
+  ul.content-list li { margin-bottom: 7px; font-size: 14px; }
+  ul.content-list li strong { color: var(--accent-green); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">2º Bachillerato · Biología</div>
+  <h1>Unidad 16<br>Anabolismo</h1>
+  <p>Guía completa de estudio — fotosíntesis, quimiosíntesis y anabolismo heterótrofo con tablas, diagramas y preguntas de selectividad.</p>
+  <div class="hero-meta">
+    <span>🌿 Fotosíntesis oxigénica</span>
+    <span>⚗️ Quimiosíntesis</span>
+    <span>🧬 Anabolismo heterótrofo</span>
+    <span>📝 Preguntas EBAU</span>
+  </div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#s1">1. Concepto</a>
+    <a href="#s2">2. Fotosíntesis</a>
+    <a href="#s3">Fase fotoquímica</a>
+    <a href="#s4">Fase biosintética</a>
+    <a href="#s5">Balance</a>
+    <a href="#s6">Factores</a>
+    <a href="#s7">Importancia</a>
+    <a href="#s8">Quimiosíntesis</a>
+    <a href="#s9">Anab. Heterótrofo</a>
+    <a href="#s10">Selectividad</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- ==================== SECCIÓN 1 ==================== -->
+  <div class="section green" id="s1">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h1 class="section-title">Concepto y Tipos de Anabolismo</h1>
+    </div>
+    <div class="section-body">
+
+      <div class="callout info">
+        <span class="callout-icon">📖</span>
+        <div class="callout-body">
+          <strong>Definición clave</strong>
+          <p>El <strong>anabolismo</strong> es la vía <em>constructiva</em> del metabolismo: síntesis de moléculas complejas a partir de moléculas sencillas, consumiendo energía (ATP).</p>
+        </div>
+      </div>
+
+      <h2>Comparación: Catabolismo vs. Anabolismo</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Característica</th>
+              <th>🔴 Reacciones Catabólicas</th>
+              <th>🟢 Reacciones Anabólicas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tipo</strong></td>
+              <td>Degradación</td>
+              <td>Síntesis</td>
+            </tr>
+            <tr>
+              <td><strong>Oxidoreducción</strong></td>
+              <td>Oxidación</td>
+              <td>Reducción</td>
+            </tr>
+            <tr>
+              <td><strong>Energía</strong></td>
+              <td>Se desprende (exergónicas)</td>
+              <td>Se consume (endergónicas)</td>
+            </tr>
+            <tr>
+              <td><strong>Sustratos → Productos</strong></td>
+              <td>Muchos sustratos → pocos productos (CO₂, piruvato, etanol…) — <em>convergencia</em></td>
+              <td>Pocos sustratos → muchos productos — <em>divergencia</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Tipos de Anabolismo</h2>
+      <div class="two-col">
+        <div class="card">
+          <h4>🌿 Anabolismo Autótrofo</h4>
+          <p style="font-size:14px; margin-bottom:10px;">Las moléculas iniciales son <strong>inorgánicas</strong> (H₂O, CO₂, NO₃⁻…)</p>
+          <ul>
+            <li><strong>Fotosíntesis</strong> — energía luminosa</li>
+            <li><strong>Quimiosíntesis</strong> — energía química</li>
+          </ul>
+          <div style="margin-top:10px;">
+            <span class="tag tag-green">Plantas</span>
+            <span class="tag tag-green">Algas</span>
+            <span class="tag tag-green">Cianobacterias</span>
+            <span class="tag tag-green">Bacterias fotosintéticas</span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>🧬 Anabolismo Heterótrofo</h4>
+          <p style="font-size:14px; margin-bottom:10px;">Las moléculas iniciales son <strong>orgánicas</strong> (glucosa, aminoácidos, nucleótidos…)</p>
+          <ul>
+            <li>Se da en <strong>todos</strong> los organismos</li>
+            <li>Objetivo: síntesis de reservas y estructuras celulares</li>
+            <li>Similar en autótrofos y heterótrofos</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flow" style="justify-content: center; margin: 20px 0;">
+        <div class="flow-box blue">Moléculas<br>Inorgánicas<br><small>(CO₂, H₂O, NH₄⁺)</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box yellow">Anabolismo<br>Autótrofo</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box" style="background:#fff8e1; border-color:#f4a261;">Moléculas<br>Orgánicas<br>Simples</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box green">Anabolismo<br>Heterótrofo</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box green">Polisacáridos<br>Proteínas<br>Lípidos<br>Ác. Nucleicos</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== SECCIÓN 2 ==================== -->
+  <div class="section yellow" id="s2">
+    <div class="section-header">
+      <div class="section-num" style="background:#b5851f;">2</div>
+      <h1 class="section-title">2.1 Fotosíntesis — Introducción y Tipos</h1>
+    </div>
+    <div class="section-body">
+
+      <div class="callout info">
+        <span class="callout-icon">☀️</span>
+        <div class="callout-body">
+          <strong>Definición</strong>
+          <p>Proceso anabólico por el cual se transforma la <strong>energía luminosa en energía química</strong>. La primera molécula que almacena esa energía es el <strong>ATP</strong>, que después se usa para sintetizar moléculas orgánicas más estables.</p>
+        </div>
+      </div>
+
+      <h2>Tipos de Fotosíntesis</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Característica</th>
+              <th>🟢 Fotosíntesis Oxigénica</th>
+              <th>🟡 Fotosíntesis Anoxigénica (Bacteriana)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Organismos</strong></td>
+              <td>Plantas superiores, algas, cianobacterias</td>
+              <td>Bacterias purpúreas y verdes del azufre</td>
+            </tr>
+            <tr>
+              <td><strong>Dador de e⁻</strong></td>
+              <td>H₂O</td>
+              <td>H₂S (sulfuro de hidrógeno)</td>
+            </tr>
+            <tr>
+              <td><strong>Producto</strong></td>
+              <td>Se libera <strong>O₂</strong></td>
+              <td>Se libera <strong>S</strong> (azufre) — sin O₂</td>
+            </tr>
+            <tr>
+              <td><strong>Reacción dador</strong></td>
+              <td><code>H₂O → 2H⁺ + 2e⁻ + ½O₂</code></td>
+              <td><code>H₂S → 2H⁺ + 2e⁻ + S</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Las dos fases de la fotosíntesis oxigénica</h2>
+      <div class="two-col">
+        <div class="phase phase-lum">
+          <div class="phase-title">☀️ Fase Fotoquímica (Luminosa)</div>
+          <ul>
+            <li>Lugar: <strong>membranas tilacoides</strong></li>
+            <li>Captura de energía lumínica</li>
+            <li>Se produce <strong>ATP</strong> y <strong>NADPH</strong></li>
+            <li>Ocurre la <strong>fotólisis del agua</strong></li>
+            <li>Se libera <strong>O₂</strong></li>
+          </ul>
+        </div>
+        <div class="phase phase-osc">
+          <div class="phase-title">🌙 Fase Biosintética (Oscura)</div>
+          <ul>
+            <li>Lugar: <strong>estroma del cloroplasto</strong></li>
+            <li>No requiere luz directa</li>
+            <li>Usa ATP y NADPH de la fase anterior</li>
+            <li>Fija CO₂ → materia orgánica</li>
+            <li>Ciclo de <strong>Calvin</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-body">
+          <strong>¡Atención! — Terminología en Selectividad</strong>
+          <p>Se recomienda usar <strong>"Fase fotoquímica"</strong> y <strong>"Fase biosintética"</strong> (o "fijación de carbono"). Evitar "fase luminosa/oscura" o "dependiente/no dependiente de la luz" en los exámenes.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== SECCIÓN 3: FASE FOTOQUÍMICA ==================== -->
+  <div class="section green" id="s3">
+    <div class="section-header">
+      <div class="section-num">A</div>
+      <h1 class="section-title">Fase Fotoquímica — Detalle</h1>
+    </div>
+    <div class="section-body">
+
+      <h2>Pigmentos y Fotosistemas</h2>
+      <p>La fase fotoquímica tiene lugar en las <strong>membranas tilacoidales</strong>, donde se encuentran los pigmentos fotosintéticos organizados en <strong>fotosistemas</strong>.</p>
+
+      <div class="two-col">
+        <div class="card">
+          <h4>🎨 Pigmentos Fotosintéticos</h4>
+          <ul>
+            <li><strong>Clorofilas a y b</strong> — pigmentos principales</li>
+            <li><strong>Carotenoides:</strong> caroteno y xantofila</li>
+            <li>Todos asociados a proteínas → forman el <strong>fotosistema</strong></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🔧 Estructura del Fotosistema</h4>
+          <ul>
+            <li><strong>Complejo antena:</strong> captura la luz y la transfiere al centro de reacción</li>
+            <li><strong>Centro de reacción:</strong> 2 moléculas especiales de clorofila <em>a</em></li>
+            <li><strong>Dador + Aceptor</strong> de electrones</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Los dos Fotosistemas</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Característica</th>
+              <th>🔴 Fotosistema II (PSII)</th>
+              <th>🔵 Fotosistema I (PSI)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Localización</strong></td>
+              <td>Abunda en tilacoides apilados (grana)</td>
+              <td>A lo largo de toda la membrana tilacoidal</td>
+            </tr>
+            <tr>
+              <td><strong>Clorofila del centro de reacción</strong></td>
+              <td><strong>P680</strong> (absorbe a 680 nm)</td>
+              <td><strong>P700</strong> (absorbe a 700 nm)</td>
+            </tr>
+            <tr>
+              <td><strong>Dador de e⁻</strong></td>
+              <td>H₂O (fotólisis)</td>
+              <td>Electrones del PSII vía plastocianina</td>
+            </tr>
+            <tr>
+              <td><strong>Aceptor de e⁻</strong></td>
+              <td>Feofitina → Plastoquinona (PQ)</td>
+              <td>Ferredoxina (Fd) → NADP⁺ → NADPH</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Flujos de Electrones</h2>
+      <div class="two-col">
+        <div class="card">
+          <h4>⚡ Flujo NO cíclico (Abierto / Esquema Z)</h4>
+          <ul>
+            <li>Intervienen <strong>PSII y PSI</strong></li>
+            <li>Flujo lineal: H₂O → PSII → NADP⁺</li>
+            <li>Produce: <strong>ATP + NADPH + O₂</strong></li>
+            <li>Incluye fotólisis del agua</li>
+          </ul>
+          <div class="flow" style="margin-top:10px; font-size:12px;">
+            <div class="flow-box" style="min-width:60px; font-size:11px; background:#fee2e2; border-color:#9b2226; color:#9b2226;">H₂O</div>
+            <span>→</span>
+            <div class="flow-box" style="min-width:60px; font-size:11px; background:#fff3cd; border-color:#b5851f; color:#b5851f;">PSII<br>P680</div>
+            <span>→</span>
+            <div class="flow-box" style="min-width:60px; font-size:11px;">PQ→Cit→PC</div>
+            <span>→</span>
+            <div class="flow-box" style="min-width:60px; font-size:11px; background:#dbeafe; border-color:#1d4e89; color:#1d4e89;">PSI<br>P700</div>
+            <span>→</span>
+            <div class="flow-box" style="min-width:60px; font-size:11px; background:#d8f3dc; border-color:#2d6a4f; color:#2d6a4f;">NADPH</div>
+          </div>
+        </div>
+        <div class="card">
+          <h4>🔄 Flujo CÍCLICO (Anoxigénico)</h4>
+          <ul>
+            <li>Solo interviene <strong>PSI</strong></li>
+            <li>Electrones salen y vuelven al centro de reacción</li>
+            <li>Produce: solo <strong>ATP</strong> (no NADPH, no O₂)</li>
+            <li>Aporta ATP extra para la fase biosintética</li>
+          </ul>
+          <div style="text-align:center; margin-top:10px;">
+            <span class="tag tag-blue">PSI (P700) → Fd → Cit b₆f → PC → PSI</span>
+          </div>
+        </div>
+      </div>
+
+      <h2>Esquema Z — Etapas del Flujo No Cíclico</h2>
+      <div class="formula">
+<span class="label">1. PSII (P680):</span> Fotón → libera e⁻ de alta energía
+   e⁻ cae por: Feofitina (Feo) → PQ → Citocromo b₆-f → PC
+   <span class="comment">↳ Esta caída energética sintetiza ATP (fotofosforilación)</span>
+
+<span class="label">2. FOTÓLISIS DEL AGUA (en PSII):</span>
+   H₂O → ½O₂ + 2H⁺ + 2e⁻   <span class="comment">← cubre el hueco electrónico de P680</span>
+
+<span class="label">3. PSI (P700):</span> Fotón → libera e⁻ de alta energía
+   e⁻ va por: Clorofila A₀ → Filoquinona (Q) → Ferredoxina (Fd)
+   → Fd-NADP-reductasa → NADP⁺ + 2H⁺ + 2e⁻ → NADPH
+      </div>
+
+      <h2>Hipótesis de la Fotofosforilación (Mitchell)</h2>
+      <ul class="content-list">
+        <li>La PQH₂ actúa como <strong>bomba de protones</strong>: acumula H⁺ en el espacio tilacoidal</li>
+        <li>Se crea un <strong>gradiente electroquímico</strong> (similar a la mitocondria)</li>
+        <li>Los H⁺ fluyen de vuelta al estroma a través de la <strong>ATP-sintasa (cF₀F₁)</strong></li>
+        <li>Ese flujo activa la síntesis de ATP por <strong>catálisis rotacional</strong></li>
+      </ul>
+
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <strong>Mnemotécnico: cadena de transporte PSII→PSI</strong>
+          <p>Feo → PQ → Cit b₆f → PC → PSI = <strong>"Feo PQ-pina Con Puerta"</strong> (Feofitina, Plastoquinona, Citocromo, Plastocianina)</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== SECCIÓN 4: FASE BIOSINTÉTICA ==================== -->
+  <div class="section green" id="s4">
+    <div class="section-header">
+      <div class="section-num">B</div>
+      <h1 class="section-title">Fase Biosintética — Ciclo de Calvin</h1>
+    </div>
+    <div class="section-body">
+
+      <p>Tiene lugar en el <strong>estroma del cloroplasto</strong>. Usa ATP y NADPH para sintetizar materia orgánica a partir de CO₂. Moléculas inorgánicas usadas: CO₂ (carbono), nitratos/nitritos (nitrógeno), sulfatos (azufre).</p>
+
+      <h2>Las 3 Etapas del Ciclo de Calvin</h2>
+
+      <div class="cycle-diagram">
+        <strong style="font-family:'Playfair Display',serif; font-size:1.1rem;">Ciclo de Calvin</strong>
+        <div class="cycle-steps">
+          <div class="cycle-step">1.<br>FIJACIÓN<br>del CO₂</div>
+          <div class="cycle-arrow">→</div>
+          <div class="cycle-step">2.<br>REDUCCIÓN<br>del CO₂</div>
+          <div class="cycle-arrow">→</div>
+          <div class="cycle-step">3.<br>REGENE-<br>RACIÓN<br>RuBP</div>
+          <div class="cycle-arrow">↩</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Etapa</th>
+              <th>Proceso</th>
+              <th>Enzima clave</th>
+              <th>Resultado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag-blue">1. Fijación</span></td>
+              <td>CO₂ + Ribulosa-1,5-difosfato (RuBP, 5C) → compuesto inestable 6C → 2 moléculas de ácido 3-fosfoglicérico (3-PGA, 3C)</td>
+              <td><strong>RuBisCO</strong><br>(ribulosa-1,5-difosfato carboxilasa oxidasa)</td>
+              <td>C inorgánico → orgánico</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-yellow">2. Reducción</span></td>
+              <td>3-PGA se fosforila (consume ATP) → 1,3-difosfoglicérico. Luego se reduce (consume NADPH) → gliceraldehído 3-fosfato (G3P)</td>
+              <td>Varias enzimas</td>
+              <td>G3P → glucosa (citosol) o almidón/AG/AA (estroma)</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-green">3. Regeneración</span></td>
+              <td>G3P → ribulosa-5-fosfato (proceso complejo: C3, C4, C5, C7) → RuBP por fosforilación con ATP</td>
+              <td>Varias enzimas</td>
+              <td>Se regenera el aceptor de CO₂</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout tip">
+        <span class="callout-icon">📌</span>
+        <div class="callout-body">
+          <strong>Destino del G3P (gliceraldehído 3-fosfato)</strong>
+          <p>• En el <strong>estroma</strong>: síntesis de almidón, ácidos grasos, aminoácidos<br>
+          • En el <strong>citosol</strong>: síntesis de glucosa y fructosa → forman <strong>sacarosa</strong> (= azúcar de la savia, como la glucosa es la del sangre)</p>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-body">
+          <strong>Dato importante</strong>
+          <p>La fase biosintética es un proceso <strong>puramente bioquímico</strong>: no requiere luz, ni siquiera clorofila. Por cada CO₂ incorporado se necesitan <strong>2 NADPH y 3 ATP</strong>.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== SECCIÓN 5: BALANCE ==================== -->
+  <div class="section yellow" id="s5">
+    <div class="section-header">
+      <div class="section-num" style="background:#b5851f;">5</div>
+      <h1 class="section-title">Balance de la Fotosíntesis Oxigénica</h1>
+    </div>
+    <div class="section-body">
+
+      <p>Para sintetizar <strong>1 molécula de glucosa</strong> (C₆H₁₂O₆) se necesitan 6 CO₂ y 12 H₂O. El agua libera 6 O₂ a la atmósfera y aporta los hidrógenos para la glucosa.</p>
+      <p>El ciclo de Calvin requiere 6 vueltas (una por cada CO₂), consumiendo <strong>12 NADPH</strong> y <strong>18 ATP</strong>.</p>
+
+      <div class="formula">
+<span class="label">Fase Fotoquímica:</span>
+12 H₂O + 12 NADP⁺ + 18 ADP + 18 Pᵢ  ──→  6O₂ + 12 NADPH + 12H⁺ + 18 ATP
+
+<span class="label">Fase Biosintética:</span>
+6CO₂ + 18 ATP + 12 NADPH + 12H⁺  ──→  C₆H₁₂O₆ + 18 ADP + 18 Pᵢ + 12 NADP⁺ + 6H₂O
+      </div>
+
+      <div class="balance">
+        <div class="label">Ecuación global de la fotosíntesis</div>
+        <div class="eq">6 CO₂  +  6 H₂O  ──[LUZ]──→  C₆H₁₂O₆  +  6 O₂</div>
+        <div style="font-size:12px; opacity:0.7;">ATP generado: 18 | NADPH generado: 12 | Vueltas al ciclo: 6</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== SECCIÓN 6: FACTORES ==================== -->
+  <div class="section blue" id="s6">
+    <div class="section-header">
+      <div class="section-num" style="background:#1d4e89;">6</div>
+      <h1 class="section-title">Factores que Influyen en la Fotosíntesis</h1>
+    </div>
+    <div class="section-body">
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Factor</th>
+              <th>Efecto sobre la fotosíntesis</th>
+              <th>Mecanismo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>↑ CO₂</strong></td>
+              <td>Aumenta el rendimiento (si la luz es alta)</td>
+              <td>Mayor sustrato para RuBisCO → más fijación de carbono</td>
+            </tr>
+            <tr>
+              <td><strong>↑ O₂</strong></td>
+              <td>Disminuye la eficacia</td>
+              <td>O₂ compite con CO₂ en RuBisCO → favorece <strong>fotorrespiración</strong> (pierde C fijado)</td>
+            </tr>
+            <tr>
+              <td><strong>↑ Temperatura (hasta óptimo)</strong></td>
+              <td>Aumenta el rendimiento</td>
+              <td>Mayor actividad enzimática</td>
+            </tr>
+            <tr>
+              <td><strong>↑ Temperatura (sobre óptimo)</strong></td>
+              <td>Disminuye / se detiene</td>
+              <td><strong>Desnaturalización</strong> de enzimas fotosintéticas</td>
+            </tr>
+            <tr>
+              <td><strong>↓ Humedad</strong></td>
+              <td>Disminuye la fotosíntesis</td>
+              <td>Se cierran los <strong>estomas</strong> → menos entrada de CO₂</td>
+            </tr>
+            <tr>
+              <td><strong>Intensidad lumínica</strong></td>
+              <td>Proporcional (hasta saturación)</td>
+              <td>Más fotones → más activación de fotosistemas. Se estabiliza según los pigmentos de cada especie</td>
+            </tr>
+            <tr>
+              <td><strong>Longitud de onda</strong></td>
+              <td>Óptimo: luz <strong>roja y azul</strong></td>
+              <td>Si λ &gt; 680 nm → no actúa PSII → se detiene la fase biosintética</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <strong>Fotorrespiración (concepto clave)</strong>
+          <p>A alta temperatura (o alta [O₂] / baja [CO₂]): RuBisCO fija O₂ en vez de CO₂ → se producen 3-PGA y fosfoglicolato. Efecto neto: se <em>pierden</em> 3 átomos de C fijado por vuelta. No produce glucosa.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== SECCIÓN 7: IMPORTANCIA ==================== -->
+  <div class="section green" id="s7">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <h1 class="section-title">Importancia Biológica de la Fotosíntesis</h1>
+    </div>
+    <div class="section-body">
+
+      <div class="bact-grid">
+        <div class="bact-card" style="background:#d8f3dc; border: 1px solid #52b788;">
+          <div class="bact-name" style="color:#2d6a4f;">🌬️ Fuente de O₂</div>
+          <p>Responsable del oxígeno de la atmósfera, esencial para la respiración aeróbica.</p>
+        </div>
+        <div class="bact-card" style="background:#fff3cd; border: 1px solid #f4a261;">
+          <div class="bact-name" style="color:#b5851f;">🍃 Base de cadenas alimentarias</div>
+          <p>Produce glucosa que sustenta a herbívoros y todos los niveles tróficos superiores.</p>
+        </div>
+        <div class="bact-card" style="background:#dbeafe; border: 1px solid #1d4e89;">
+          <div class="bact-name" style="color:#1d4e89;">🌡️ Regula el CO₂</div>
+          <p>Retira CO₂ atmosférico → controla efecto invernadero y cambio climático.</p>
+        </div>
+        <div class="bact-card" style="background:#ede9fe; border: 1px solid #5c2d91;">
+          <div class="bact-name" style="color:#5c2d91;">♻️ Ciclos biogeoquímicos</div>
+          <p>Componente clave de los ciclos del carbono, agua y oxígeno.</p>
+        </div>
+        <div class="bact-card" style="background:#fee2e2; border: 1px solid #9b2226;">
+          <div class="bact-name" style="color:#9b2226;">🌊 Ecosistemas acuáticos</div>
+          <p>El fitoplancton realiza tanta fotosíntesis como todas las plantas terrestres.</p>
+        </div>
+        <div class="bact-card" style="background:#fef9c3; border: 1px solid #ca8a04;">
+          <div class="bact-name" style="color:#ca8a04;">🌾 Materias primas</div>
+          <p>Base de alimentos, madera, papel, fármacos y biotecnología.</p>
+        </div>
+        <div class="bact-card" style="background:#f0fdf4; border: 1px solid #22c55e;">
+          <div class="bact-name" style="color:#15803d;">🪨 Desarrollo de suelos</div>
+          <p>Las plantas aportan materia orgánica y favorecen la formación de humus.</p>
+        </div>
+        <div class="bact-card" style="background:#f0f9ff; border: 1px solid #0ea5e9;">
+          <div class="bact-name" style="color:#0284c7;">⚡ Combustibles fósiles</div>
+          <p>La energía solar almacenada por la fotosíntesis ancestral = carbón, petróleo, gas.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== SECCIÓN 8: QUIMIOSÍNTESIS ==================== -->
+  <div class="section red" id="s8">
+    <div class="section-header">
+      <div class="section-num" style="background:#9b2226;">8</div>
+      <h1 class="section-title">2.2 Quimiosíntesis</h1>
+    </div>
+    <div class="section-body">
+
+      <div class="callout info">
+        <span class="callout-icon">⚗️</span>
+        <div class="callout-body">
+          <strong>Definición</strong>
+          <p>Síntesis de ATP a partir de la energía de <strong>oxidación de sustancias inorgánicas</strong>, usada posteriormente para convertir materia inorgánica en orgánica. Solo la realizan bacterias quimioautótrofas (quimiolitótrofas).</p>
+        </div>
+      </div>
+
+      <h2>Dos Fases de la Quimiosíntesis</h2>
+      <div class="two-col">
+        <div class="card">
+          <h4>⚡ 1ª Fase — Obtención de Energía</h4>
+          <ul>
+            <li>Oxidación de sustancias inorgánicas (NH₃, H₂, H₂S…)</li>
+            <li>Se sintetiza <strong>ATP</strong> por fosforilación oxidativa</li>
+            <li>Parte del ATP → transporte inverso de e⁻ → obtención de <strong>NADH</strong></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🧪 2ª Fase — Síntesis de Orgánica</h4>
+          <ul>
+            <li>Igual que la fase oscura de la fotosíntesis</li>
+            <li>C fijado desde CO₂ vía <strong>Ciclo de Calvin</strong></li>
+            <li>N desde nitratos; S desde sulfatos</li>
+            <li>Algunas fijan N₂ atmosférico</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Tipos de Bacterias Quimiosintéticas</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Sustrato oxidado</th>
+              <th>Reacción</th>
+              <th>Importancia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag-yellow">Bacterias del Azufre</span><br><small>(ej. Desulfovibrio)</small></td>
+              <td>H₂S, S, S₂O₃²⁻</td>
+              <td><code>H₂S + 2O₂ → SO₄²⁻ + 2H⁺</code><br><small>(119 kcal/mol)</small></td>
+              <td>Transforman H₂S de aguas residuales; pueden desalinizar suelos</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-green">Nitrosificantes</span><br><small>Nitrosomonas</small></td>
+              <td>NH₃ → NO₂⁻</td>
+              <td><code>2NH₃ + 3O₂ → 2NO₂⁻ + 2H⁺ + 2H₂O</code><br><small>(65 kcal/mol)</small></td>
+              <td rowspan="2">Esenciales en el <strong>ciclo del nitrógeno</strong>; nitratos absorbibles por plantas</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-green">Nitrificantes</span><br><small>Nitrobacter</small></td>
+              <td>NO₂⁻ → NO₃⁻</td>
+              <td><code>NO₂⁻ + ½O₂ → NO₃⁻</code><br><small>(18 kcal/mol)</small></td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-red">Bacterias del Hierro</span><br><small>Thiobacillus ferrooxidans</small></td>
+              <td>Fe²⁺ → Fe³⁺</td>
+              <td><code>4Fe²⁺ + 4H⁺ + O₂ → 4Fe³⁺ + 2H₂O</code><br><small>(40 kcal/mol)</small></td>
+              <td>Disponibilidad de Fe para organismos marinos; biodiversidad</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-blue">Bacterias del Hidrógeno</span></td>
+              <td>H₂</td>
+              <td><code>H₂ + ½O₂ → H₂O</code><br><small>(57 kcal/mol)</small></td>
+              <td>Autótrofos facultativos; vida en ambientes extremos sin luz</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout tip">
+        <span class="callout-icon">🔁</span>
+        <div class="callout-body">
+          <strong>Rol en los ciclos biogeoquímicos</strong>
+          <p>Los compuestos inorgánicos reducidos (NH₃, H₂S) proceden de la <strong>descomposición de materia orgánica</strong> por hongos y bacterias. Los quimiosintéticos los oxidan → nitratos y sulfatos → absorbibles por plantas. <strong>Cierran los ciclos biogeoquímicos.</strong></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== SECCIÓN 9: ANABOLISMO HETERÓTROFO ==================== -->
+  <div class="section purple" id="s9">
+    <div class="section-header">
+      <div class="section-num" style="background:#5c2d91;">3</div>
+      <h1 class="section-title">3. Anabolismo Heterótrofo</h1>
+    </div>
+    <div class="section-body">
+
+      <div class="callout info">
+        <span class="callout-icon">🧬</span>
+        <div class="callout-body">
+          <strong>Principio general</strong>
+          <p>Transforma sustancias orgánicas sencillas en más complejas usando ATP. Objetivo: fabricar glúcidos, lípidos, proteínas y ácidos nucleicos. Es básicamente igual en autótrofos y heterótrofos — la diferencia es de dónde obtienen las moléculas orgánicas simples.</p>
+        </div>
+      </div>
+
+      <!-- GLÚCIDOS -->
+      <div class="sub-label green">3.1 Anabolismo de Glúcidos</div>
+
+      <h2>Obtención de Glucosa</h2>
+      <div class="two-col">
+        <div class="card">
+          <h4>🔄 Gluconeogénesis</h4>
+          <ul>
+            <li>Se da en <strong>todas las células</strong></li>
+            <li>Glucosa ← piruvato, aminoácidos, lactato, glicerina</li>
+            <li>Inverso a glucólisis (no exactamente — algunas rxn son irreversibles)</li>
+            <li>Comienza en <strong>mitocondrias</strong> (piruvato carboxilasa: piruvato → oxalacetato)</li>
+          </ul>
+          <div class="callout danger" style="margin-top:10px;">
+            <span class="callout-icon">⚡</span>
+            <div class="callout-body">
+              <p style="font-size:13px;"><strong>Energéticamente desfavorable:</strong> 1 glucosa desde 2 piruvatos consume <strong>6 ATP</strong>, mientras que la glucólisis solo genera 2 ATP.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h4>🌿 Desde el Ciclo de Calvin</h4>
+          <ul>
+            <li>Solo en <strong>células autótrofas</strong></li>
+            <li>G3P (gliceraldehído 3-fosfato) → glucosa siguiendo los mismos pasos finales de la gluconeogénesis</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Síntesis de Polisacáridos</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Proceso</th>
+              <th>Organismo</th>
+              <th>Producto</th>
+              <th>Nucleótido activador</th>
+              <th>Enlace</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Glucogenogénesis</strong></td>
+              <td>Animales</td>
+              <td>Glucógeno</td>
+              <td>UTP → UDP-glucosa</td>
+              <td>α(1→4) y α(1→6)</td>
+            </tr>
+            <tr>
+              <td><strong>Amilogénesis</strong></td>
+              <td>Vegetales</td>
+              <td>Almidón</td>
+              <td>ATP → ADP-glucosa</td>
+              <td>α(1→4)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <hr class="divider">
+
+      <!-- LÍPIDOS -->
+      <div class="sub-label yellow">3.2 Anabolismo de Lípidos</div>
+
+      <h2>Biosíntesis de Triglicéridos</h2>
+      <p>Requiere 3 procesos: obtención de ácidos grasos + obtención de glicerina + esterificación.</p>
+
+      <div class="callout tip">
+        <span class="callout-icon">📍</span>
+        <div class="callout-body">
+          <strong>Localización de la síntesis de ácidos grasos</strong>
+          <p>En el <strong>citosol</strong> de células animales (hígado y tejido adiposo) y en los <strong>cloroplastos</strong> de células vegetales.</p>
+        </div>
+      </div>
+
+      <h3>Síntesis de Ácidos Grasos — Pasos Clave</h3>
+      <ul class="content-list">
+        <li>Precursor: <strong>acetil-CoA</strong> (de mitocondrias, por descarboxilación del piruvato o catabolismo de AA)</li>
+        <li>Acetil-CoA sale de mitocondria como <strong>citrato</strong> → en citosol libera acetil-CoA</li>
+        <li>Complejo enzimático: <strong>ácido graso-sintetasa</strong> (en citosol)</li>
+        <li>Proceso: condensaciones sucesivas de unidades de 2C (como malonil-CoA, 3C)</li>
+        <li>Ciclo por vuelta: condensación → reducción → deshidratación → reducción → ácido graso + 2C</li>
+        <li>Ejemplo: ácido palmítico (16C) = 1 acetil-CoA (cebador) + <strong>7 malonil-CoA</strong></li>
+      </ul>
+
+      <h3>Síntesis de Glicerina</h3>
+      <p>Debe estar como <strong>glicerol-3-fosfato</strong> → se obtiene de dihidroxiacetona-3-fosfato (de la glucólisis) o por fosforilación de glicerina libre.</p>
+
+      <h3>Formación de Triglicéridos (esterificación)</h3>
+      <div class="flow" style="font-size:13px;">
+        <div class="flow-box" style="font-size:12px;">Glicerol-3-P<br>+ Acil-CoA</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box" style="font-size:12px;">Monoglicérido</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box" style="font-size:12px;">Diglicérido</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box green" style="font-size:12px;">Triglicérido<br>(-Pi)</div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- PROTEÍNAS -->
+      <div class="sub-label blue">3.3 Anabolismo de Proteínas</div>
+
+      <h2>Síntesis de Aminoácidos</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Organismo</th>
+              <th>Aminoácidos que puede sintetizar</th>
+              <th>Fuente del grupo amino</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Plantas y microorganismos</td>
+              <td><strong>Todos</strong> los aminoácidos</td>
+              <td>Ion amonio (NH₄⁺) ← reducción de nitratos del suelo o N₂ atmosférico</td>
+            </tr>
+            <tr>
+              <td>Animales</td>
+              <td>Solo los <strong>no esenciales</strong> (los esenciales deben ingerirse)</td>
+              <td>Otros aminoácidos de la dieta vía <strong>transaminaciones</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout info">
+        <span class="callout-icon">🔑</span>
+        <div class="callout-body">
+          <strong>Reacción clave de la biosíntesis de aminoácidos</strong>
+          <p>El grupo amino se incorpora al <strong>ácido α-cetoglutárico</strong> (ciclo de Krebs) → <strong>ácido glutámico</strong>. Este transfiere el grupo amino a otros cetoácidos por <strong>transaminación</strong> → otros aminoácidos. (Ocurre en el hígado en animales).</p>
+        </div>
+      </div>
+
+      <p>El esqueleto carbonado proviene de intermediarios de la glucólisis o del ciclo de Krebs (piruvato, fosfoenolpiruvato, oxalacetato…).</p>
+      <p><strong>Síntesis de proteínas (polipéptidos):</strong> se estudiará en la <em>traducción del ARN mensajero</em>.</p>
+
+      <hr class="divider">
+
+      <!-- ÁCIDOS NUCLEICOS -->
+      <div class="sub-label green">3.4 Anabolismo de Ácidos Nucleicos</div>
+
+      <h2>Síntesis de Nucleótidos</h2>
+      <p>Las células pueden resintetizar nucleótidos a partir de: pentosas + ácido fosfórico + bases nitrogenadas. También síntesis <em>de novo</em>:</p>
+
+      <div class="two-col">
+        <div class="card">
+          <h4>🔵 Nucleótidos con Bases Púricas</h4>
+          <ul>
+            <li>Compleja secuencia enzimática</li>
+            <li>Se construye el doble anillo sobre una <strong>ribosa-5-fosfato</strong></li>
+            <li>Intervienen: glutamina, ácido aspártico y glicina</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🟡 Nucleótidos con Bases Pirimidínicas</h4>
+          <ul>
+            <li>1ª fase: se forma el anillo pirimidínico a partir de <strong>ácido aspártico + glutamina</strong></li>
+            <li>2ª fase: el anillo se une a una <strong>ribosa-5-fosfato</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <p><strong>Síntesis de ADN y ARN:</strong> se estudiará junto a la replicación y transcripción.</p>
+
+    </div>
+  </div>
+
+  <!-- ==================== SECCIÓN 10: SELECTIVIDAD ==================== -->
+  <div class="section" style="border-color:#c4b5fd;" id="s10">
+    <div class="section-header" style="background: linear-gradient(135deg, #5c2d91, #7c3aed); color:white; border:none;">
+      <div class="section-num" style="background:rgba(255,255,255,0.2); color:white;">📝</div>
+      <h1 class="section-title" style="color:white;">Preguntas de Selectividad (EBAU)</h1>
+    </div>
+    <div class="section-body">
+
+      <div class="sele-q">
+        <div class="q-text">Q1 — Define fotosíntesis. Describe la etapa de asimilación del CO₂ e indica su localización en el cloroplasto. Expón dos razones que justifiquen su importancia biológica.</div>
+        <div class="a-text">
+          <p><strong>Fotosíntesis:</strong> proceso anabólico realizado por células de organismos autótrofos para sintetizar sustancias orgánicas a partir de inorgánicas con aporte de energía lumínica.</p>
+          <p><strong>Asimilación del CO₂ (Ciclo de Calvin):</strong> usa ATP y NADPH de la fase fotoquímica para fijar CO₂ mediante RuBisCO → 2 moléculas de 3-PGA → G3P → glucosa. Por glucosa: 6CO₂ + 18ATP + 12NADPH → C₆H₁₂O₆ + 18ADP + 18Pi + 12NADP⁺ + 6H₂O.</p>
+          <p><strong>Localización:</strong> estroma del cloroplasto.</p>
+          <p><strong>Importancia (elegir 2):</strong> producción de materia orgánica para heterótrofos; liberación de O₂; retirada de CO₂ de la atmósfera.</p>
+        </div>
+      </div>
+
+      <div class="sele-q">
+        <div class="q-text">Q2 — Identifica el proceso del esquema (A=fase fotoquímica, B=Ciclo de Calvin). ¿Anabólico o catabólico? Tres diferencias entre A y B. Dos aspectos de importancia biológica.</div>
+        <div class="a-text">
+          <p><strong>Proceso:</strong> Fotosíntesis. Organismos: plantas, algas, cianobacterias, bacterias fotosintéticas.</p>
+          <p><strong>A:</strong> fase fotoquímica → tilacoides/grana. <strong>B:</strong> ciclo de Calvin (biosintética) → estroma.</p>
+          <p><strong>Anabólico</strong> porque produce síntesis de compuestos complejos consumiendo energía.</p>
+          <p><strong>3 diferencias A vs B (elegir 3):</strong></p>
+          <ul style="font-size:14px; padding-left:16px;">
+            <li>A produce ATP y NADPH; B los consume para producir triosas</li>
+            <li>A requiere luz; B no requiere luz directamente</li>
+            <li>A: fotólisis del agua y liberación de O₂; B: fijación de CO₂ sin fotólisis</li>
+            <li>A: tilacoides; B: estroma</li>
+            <li>A produce NADPH; B consume NADPH</li>
+          </ul>
+          <p><strong>Importancia (2):</strong> síntesis de materia orgánica para todos los seres vivos; liberación de O₂ (cambio de atmósfera anaerobia a aerobia).</p>
+        </div>
+      </div>
+
+      <div class="sele-q">
+        <div class="q-text">Q3 — Plantas a 20°C → 30°C: ¿cómo afecta? ¿Y a 70°C? Razona.</div>
+        <div class="a-text">
+          <p><strong>A 30°C:</strong> Puede <em>aumentar</em> el rendimiento. Las enzimas fotosintéticas se activan más eficientemente → mejora el crecimiento y producción, siempre que luz, agua y nutrientes sean óptimos.</p>
+          <p><strong>A 70°C:</strong> <em>Disminución significativa o parada</em> de la fotosíntesis. Temperatura extrema → <strong>desnaturalización</strong> de enzimas fotosintéticas y daño de estructuras celulares. Puede causar la muerte de la planta.</p>
+        </div>
+      </div>
+
+      <div class="sele-q">
+        <div class="q-text">Q4 — Explique los procesos de las distintas fases de la fotosíntesis. Localización de los fotosistemas y cómo funcionan. Mecanismo de obtención de ATP.</div>
+        <div class="a-text">
+          <p><strong>Fase fotoquímica:</strong> Fotólisis del agua → cede e⁻ al PSII, se libera O₂ y H⁺. El transporte de e⁻ genera NADPH + H⁺ y ATP.</p>
+          <p><strong>Fase biosintética:</strong> ATP y NADPH → fijan CO₂ en el Ciclo de Calvin (RuBisCO) → monosacáridos.</p>
+          <p><strong>Localización fotosistemas:</strong> membrana de los tilacoides. Funcionamiento: pigmentos antena captan luz → transmiten energía al centro de reacción → cede e⁻ de alta energía a un transportador.</p>
+          <p><strong>Mecanismo ATP:</strong> La caída energética de e⁻ por los transportadores bombea H⁺ al espacio intratilacoidal → gradiente → flujo de H⁺ por <strong>ATP-sintasa</strong> → síntesis de ATP (hipótesis quimiosmótica de Mitchell).</p>
+        </div>
+      </div>
+
+      <div class="sele-q">
+        <div class="q-text">Q5 — Microorganismos irradiados: solo pueden realizar fotofosforilación cíclica (no acíclica). El ciclo de Calvin deja de funcionar. ¿Por qué?</div>
+        <div class="a-text">
+          <p><strong>Fotofosforilación acíclica:</strong> PSII → cadena de transporte → PSI → genera <strong>ATP y NADPH</strong>. Ambos son necesarios para el Ciclo de Calvin.</p>
+          <p><strong>Fotofosforilación cíclica:</strong> solo PSI → genera solo <strong>ATP, NO NADPH</strong> (los e⁻ se reciclan; no interviene PSII ni reducción de NADP⁺).</p>
+          <p><strong>Conclusión:</strong> El Ciclo de Calvin necesita tanto ATP como NADPH para reducir el CO₂ a glucosa. Sin NADPH no hay poder reductor → el ciclo no puede funcionar.</p>
+        </div>
+      </div>
+
+      <div class="sele-q">
+        <div class="q-text">Q6 — Priestley: vela apagada → introduce planta → vela vuelve a encenderse en recipiente cerrado. Explica.</div>
+        <div class="a-text">
+          <p><strong>La vela se apagó</strong> porque consumió el O₂ del recipiente cerrado (combustión: consume O₂, produce CO₂ y H₂O).</p>
+          <p><strong>La planta realizó fotosíntesis:</strong> tomó el CO₂ acumulado y, usando luz solar, produjo O₂ como subproducto → regeneró el O₂ del recipiente.</p>
+          <p>Al haber O₂ suficiente de nuevo, la vela pudo encenderse. Demostración de que las plantas producen el gas necesario para la combustión.</p>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <span class="callout-icon">🎯</span>
+        <div class="callout-body">
+          <strong>Tips para Selectividad</strong>
+          <p>
+            ✅ Usar <em>fase fotoquímica</em> y <em>fase biosintética</em> — nunca luminosa/oscura<br>
+            ✅ Siempre indicar localización (tilacoides vs. estroma)<br>
+            ✅ Recordar los números: 12 NADPH, 18 ATP, 6 O₂ para 1 glucosa<br>
+            ✅ Distinguir fotofosforilación cíclica (solo ATP) de acíclica (ATP + NADPH + O₂)<br>
+            ✅ RuBisCO fija CO₂ en condiciones normales; O₂ en fotorrespiración<br>
+            ✅ En quimiosíntesis: no hay fotones — la energía viene de reacciones redox
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RESUMEN FINAL -->
+  <div class="section" style="border: 2px solid var(--accent-green);">
+    <div class="section-header" style="background: var(--accent-green-pale);">
+      <div class="section-num" style="background: var(--accent-green);">★</div>
+      <h1 class="section-title" style="color: var(--accent-green);">Resumen Visual Global</h1>
+    </div>
+    <div class="section-body">
+      <div class="flow" style="justify-content:center; flex-wrap:wrap; gap:12px;">
+        <div style="text-align:center;">
+          <div class="flow-box green" style="margin:0 auto 6px; width:120px; padding:12px 8px;">ANABOLISMO<br>AUTÓTROFO</div>
+          <div style="display:flex; gap:8px; justify-content:center; margin-top:6px;">
+            <div class="flow-box yellow" style="font-size:11px; padding:6px 8px;">Fotosíntesis<br>Luz → ATP</div>
+            <div class="flow-box" style="font-size:11px; padding:6px 8px; background:#fee2e2; border-color:#9b2226; color:#9b2226;">Quimiosíntesis<br>Oxid. inorg.</div>
+          </div>
+        </div>
+        <div class="flow-arrow" style="font-size:30px;">+</div>
+        <div style="text-align:center;">
+          <div class="flow-box blue" style="margin:0 auto 6px; width:120px; padding:12px 8px;">ANABOLISMO<br>HETERÓTROFO</div>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:6px;">
+            <div class="flow-box" style="font-size:11px; padding:6px 8px; background:#ede9fe; border-color:#5c2d91; color:#5c2d91;">Glúcidos</div>
+            <div class="flow-box" style="font-size:11px; padding:6px 8px; background:#ede9fe; border-color:#5c2d91; color:#5c2d91;">Lípidos</div>
+            <div class="flow-box" style="font-size:11px; padding:6px 8px; background:#ede9fe; border-color:#5c2d91; color:#5c2d91;">Proteínas</div>
+            <div class="flow-box" style="font-size:11px; padding:6px 8px; background:#ede9fe; border-color:#5c2d91; color:#5c2d91;">Ác. Nucleicos</div>
+          </div>
+        </div>
+        <div class="flow-arrow" style="font-size:30px;">=</div>
+        <div class="flow-box green" style="width:120px; padding:12px 8px; text-align:center;">METABOLISMO<br>COMPLETO</div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="formula" style="font-size:12px; line-height:2.2;">
+<span class="label">FOTOSÍNTESIS:</span>     6CO₂ + 6H₂O + [luz] → C₆H₁₂O₆ + 6O₂
+<span class="label">QUIMIOSÍNTESIS:</span>    Sx inorgánico + O₂ → Sx oxidado + Energía → CO₂ → materia orgánica
+<span class="label">GLUCONEOGÉNESIS:</span>   Piruvato × 2 + 6 ATP → Glucosa
+<span class="label">GLUCOGENOGÉNESIS:</span>  Glucosa-6-P → [UTP] → UDP-glucosa → Glucógeno
+<span class="label">ÁCIDOS GRASOS:</span>     Acetil-CoA (cebador) + 7 malonil-CoA → Ácido palmítico (16C)
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<a href="#" class="back-top" title="Volver arriba">↑</a>
+
+</body>
+</html>
